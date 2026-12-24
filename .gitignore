@@ -1,63 +1,36 @@
 # Python
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
-*.pdb
-*.sqlite3
-*.log
-*.coverage
-.coverage.*
-.pytest_cache/
-.mypy_cache/
-.ipynb_checkpoints/
-
-# Virtual environments
 .venv/
 venv/
-env/
-ENV/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# MacOS
+# Web
+node_modules/
+web/dist/
+*.tsbuildinfo
+
+# Downloaded or derived data. The scripts in training/ rebuild it.
+data/raw/
+data/processed/
+models/encoder/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+compose.override.yaml
+
+# Editors and systems
 .DS_Store
-.AppleDouble
-.LSOverride
-
-# VS Code / IDEs
 .vscode/
 .idea/
 *.swp
-
-# Node / frontend
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-frontend/dashboard/node_modules/
-frontend/dashboard/build/
-frontend/dashboard/dist/
-
-# Data (don’t commit raw / heavy data)
-data/raw/
-data/processed/
-data/tmp/
-*.gz
-*.zip
-*.tar
-*.tar.gz
-
-# Docker
-*.pid
-docker-compose.override.yml
-
-# Environment / secrets
-.env
-.env.*
-*.pem
-*.key
-
-# Build / dist
-dist/
-build/
-*.egg-info/
+*.log
