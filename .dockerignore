@@ -1,0 +1,12 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!models/flood
+!models/news
+!models/reports
+!web
+web/node_modules
+web/dist
+**/__pycache__
