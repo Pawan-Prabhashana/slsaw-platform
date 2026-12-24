@@ -1,0 +1,306 @@
+{
+  "version": "flood-1.0",
+  "trained_at": "2026-12-24T15:48:21+00:00",
+  "flood": {
+    "rolling_origin": [
+      {
+        "years": "2004-2005",
+        "days": 18275,
+        "positives": 161,
+        "base_rate": 0.00881,
+        "model": {
+          "roc_auc": 0.865,
+          "average_precision": 0.062,
+          "recall_at_5pct_alerts": 0.385,
+          "recall_at_10pct_alerts": 0.528
+        },
+        "rain_3d_baseline": {
+          "roc_auc": 0.751,
+          "average_precision": 0.041,
+          "recall_at_5pct_alerts": 0.298,
+          "recall_at_10pct_alerts": 0.398
+        }
+      },
+      {
+        "years": "2006-2007",
+        "days": 18250,
+        "positives": 283,
+        "base_rate": 0.01551,
+        "model": {
+          "roc_auc": 0.864,
+          "average_precision": 0.179,
+          "recall_at_5pct_alerts": 0.42,
+          "recall_at_10pct_alerts": 0.576
+        },
+        "rain_3d_baseline": {
+          "roc_auc": 0.783,
+          "average_precision": 0.101,
+          "recall_at_5pct_alerts": 0.307,
+          "recall_at_10pct_alerts": 0.442
+        }
+      },
+      {
+        "years": "2008-2009",
+        "days": 18275,
+        "positives": 284,
+        "base_rate": 0.01554,
+        "model": {
+          "roc_auc": 0.827,
+          "average_precision": 0.087,
+          "recall_at_5pct_alerts": 0.313,
+          "recall_at_10pct_alerts": 0.447
+        },
+        "rain_3d_baseline": {
+          "roc_auc": 0.814,
+          "average_precision": 0.072,
+          "recall_at_5pct_alerts": 0.218,
+          "recall_at_10pct_alerts": 0.412
+        }
+      },
+      {
+        "years": "2010-2011",
+        "days": 18250,
+        "positives": 290,
+        "base_rate": 0.01589,
+        "model": {
+          "roc_auc": 0.844,
+          "average_precision": 0.09,
+          "recall_at_5pct_alerts": 0.279,
+          "recall_at_10pct_alerts": 0.462
+        },
+        "rain_3d_baseline": {
+          "roc_auc": 0.797,
+          "average_precision": 0.056,
+          "recall_at_5pct_alerts": 0.217,
+          "recall_at_10pct_alerts": 0.379
+        }
+      }
+    ],
+    "holdout": {
+      "years": "2012-2014",
+      "days": 27400,
+      "positives": 118,
+      "base_rate": 0.00431,
+      "model": {
+        "roc_auc": 0.759,
+        "average_precision": 0.023,
+        "recall_at_5pct_alerts": 0.271,
+        "recall_at_10pct_alerts": 0.364
+      },
+      "rain_3d_baseline": {
+        "roc_auc": 0.758,
+        "average_precision": 0.017,
+        "recall_at_5pct_alerts": 0.229,
+        "recall_at_10pct_alerts": 0.322
+      }
+    },
+    "recent_2025_26": {
+      "era5": {
+        "days": 17700,
+        "positives": 199,
+        "base_rate": 0.01124,
+        "model": {
+          "roc_auc": 0.886,
+          "average_precision": 0.158,
+          "recall_at_5pct_alerts": 0.558,
+          "recall_at_10pct_alerts": 0.653
+        },
+        "rain_3d_baseline": {
+          "roc_auc": 0.86,
+          "average_precision": 0.157,
+          "recall_at_5pct_alerts": 0.432,
+          "recall_at_10pct_alerts": 0.548
+        }
+      },
+      "ifs": {
+        "days": 17775,
+        "positives": 199,
+        "base_rate": 0.0112,
+        "model": {
+          "roc_auc": 0.893,
+          "average_precision": 0.161,
+          "recall_at_5pct_alerts": 0.553,
+          "recall_at_10pct_alerts": 0.698
+        },
+        "rain_3d_baseline": {
+          "roc_auc": 0.873,
+          "average_precision": 0.2,
+          "recall_at_5pct_alerts": 0.457,
+          "recall_at_10pct_alerts": 0.543
+        }
+      }
+    },
+    "brier_out_of_time": 0.01082,
+    "importance": {
+      "rain_2d": 0.12,
+      "rain_30d": 0.12,
+      "wetness_index": 0.091,
+      "rain_1d": 0.086,
+      "rain_3d": 0.073,
+      "rain_30d_pct": 0.069,
+      "season_cos": 0.066,
+      "season_sin": 0.065,
+      "rain_3d_pct": 0.056,
+      "rain_7d": 0.047,
+      "rain_1d_pct": 0.045,
+      "lon": 0.045,
+      "lat": 0.033,
+      "population_density": 0.03,
+      "rain_14d": 0.023,
+      "national_rain_1d": 0.017,
+      "rain_max_1d": 0.01,
+      "neighbour_rain_2d": 0.003
+    }
+  },
+  "landslide": {
+    "rolling_origin": [
+      {
+        "years": "2004-2005",
+        "days": 18275,
+        "positives": 44,
+        "base_rate": 0.00241,
+        "model": {
+          "roc_auc": 0.841,
+          "average_precision": 0.012,
+          "recall_at_5pct_alerts": 0.295,
+          "recall_at_10pct_alerts": 0.614
+        },
+        "rain_3d_baseline": {
+          "roc_auc": 0.791,
+          "average_precision": 0.008,
+          "recall_at_5pct_alerts": 0.205,
+          "recall_at_10pct_alerts": 0.341
+        }
+      },
+      {
+        "years": "2006-2007",
+        "days": 18250,
+        "positives": 189,
+        "base_rate": 0.01036,
+        "model": {
+          "roc_auc": 0.877,
+          "average_precision": 0.15,
+          "recall_at_5pct_alerts": 0.519,
+          "recall_at_10pct_alerts": 0.661
+        },
+        "rain_3d_baseline": {
+          "roc_auc": 0.788,
+          "average_precision": 0.041,
+          "recall_at_5pct_alerts": 0.286,
+          "recall_at_10pct_alerts": 0.429
+        }
+      },
+      {
+        "years": "2008-2009",
+        "days": 18275,
+        "positives": 78,
+        "base_rate": 0.00427,
+        "model": {
+          "roc_auc": 0.884,
+          "average_precision": 0.029,
+          "recall_at_5pct_alerts": 0.359,
+          "recall_at_10pct_alerts": 0.628
+        },
+        "rain_3d_baseline": {
+          "roc_auc": 0.809,
+          "average_precision": 0.014,
+          "recall_at_5pct_alerts": 0.192,
+          "recall_at_10pct_alerts": 0.372
+        }
+      },
+      {
+        "years": "2010-2011",
+        "days": 18250,
+        "positives": 54,
+        "base_rate": 0.00296,
+        "model": {
+          "roc_auc": 0.942,
+          "average_precision": 0.062,
+          "recall_at_5pct_alerts": 0.611,
+          "recall_at_10pct_alerts": 0.778
+        },
+        "rain_3d_baseline": {
+          "roc_auc": 0.843,
+          "average_precision": 0.016,
+          "recall_at_5pct_alerts": 0.278,
+          "recall_at_10pct_alerts": 0.444
+        }
+      }
+    ],
+    "holdout": {
+      "years": "2012-2014",
+      "days": 27400,
+      "positives": 56,
+      "base_rate": 0.00204,
+      "model": {
+        "roc_auc": 0.867,
+        "average_precision": 0.011,
+        "recall_at_5pct_alerts": 0.304,
+        "recall_at_10pct_alerts": 0.536
+      },
+      "rain_3d_baseline": {
+        "roc_auc": 0.749,
+        "average_precision": 0.006,
+        "recall_at_5pct_alerts": 0.179,
+        "recall_at_10pct_alerts": 0.321
+      }
+    },
+    "recent_2025_26": {
+      "era5": {
+        "days": 17700,
+        "positives": 12,
+        "base_rate": 0.00068,
+        "model": {
+          "roc_auc": 0.975,
+          "average_precision": 0.013,
+          "recall_at_5pct_alerts": 0.917,
+          "recall_at_10pct_alerts": 1.0
+        },
+        "rain_3d_baseline": {
+          "roc_auc": 0.845,
+          "average_precision": 0.005,
+          "recall_at_5pct_alerts": 0.333,
+          "recall_at_10pct_alerts": 0.333
+        }
+      },
+      "ifs": {
+        "days": 17775,
+        "positives": 12,
+        "base_rate": 0.00068,
+        "model": {
+          "roc_auc": 0.974,
+          "average_precision": 0.014,
+          "recall_at_5pct_alerts": 0.917,
+          "recall_at_10pct_alerts": 1.0
+        },
+        "rain_3d_baseline": {
+          "roc_auc": 0.852,
+          "average_precision": 0.003,
+          "recall_at_5pct_alerts": 0.25,
+          "recall_at_10pct_alerts": 0.333
+        }
+      }
+    },
+    "brier_out_of_time": 0.0041,
+    "importance": {
+      "population_density": 0.194,
+      "lon": 0.17,
+      "lat": 0.155,
+      "rain_max_1d": 0.071,
+      "rain_7d": 0.067,
+      "season_sin": 0.057,
+      "rain_3d": 0.055,
+      "rain_30d_pct": 0.051,
+      "season_cos": 0.048,
+      "rain_30d": 0.03,
+      "wetness_index": 0.03,
+      "rain_2d": 0.023,
+      "rain_3d_pct": 0.013,
+      "neighbour_rain_2d": 0.013,
+      "national_rain_1d": 0.009,
+      "rain_1d_pct": 0.006,
+      "rain_1d": 0.005,
+      "rain_14d": 0.002
+    }
+  }
+}
