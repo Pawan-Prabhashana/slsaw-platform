@@ -1,0 +1,22 @@
+groups:
+  - name: slsaw
+    rules:
+      - alert: NoNewsRead
+        expr: time() - slsaw_job_last_success_timestamp{task="news"} > 1800
+        for: 5m
+        annotations: { summary: "The news job has not succeeded for 30 minutes" }
+      - alert: RiskForecastStale
+        expr: time() - slsaw_job_last_success_timestamp{task="risk"} > 43200
+        for: 10m
+        annotations: { summary: "Flood risk has not been updated for 12 hours" }
+      - alert: MessagesRejected
+        expr: increase(slsaw_dead_letters_total[15m]) > 0
+        annotations: { summary: "Articles are failing validation; check slsaw.articles.dead" }
+      - alert: ProcessorStuck
+        expr: increase(slsaw_batch_failures_total[10m]) > 5
+        for: 5m
+        annotations: { summary: "The processor keeps failing, most likely because the store is down" }
+      - alert: WorkerDown
+        expr: up == 0
+        for: 2m
+        annotations: { summary: "{{ $labels.instance }} is not answering" }
