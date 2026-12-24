@@ -1,7 +1,5 @@
 # Sri Lanka Situational Awareness Platform (SLSAW)
 
-> **ModelX Final Competition – Real-Time Situational Awareness for Sri Lankan Businesses**
-
 This repository contains a competition-grade, production-style prototype of a real-time
 situational awareness platform focused on **Sri Lanka**.
 
