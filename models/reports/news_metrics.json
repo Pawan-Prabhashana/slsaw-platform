@@ -1,0 +1,129 @@
+{
+  "version": "news-1.0",
+  "trained_at": "2026-12-24T15:48:33+00:00",
+  "encoder": "Xenova/multilingual-e5-small@761b726d",
+  "gold": 621,
+  "weak": 616,
+  "topic": {
+    "model": {
+      "accuracy": 0.758,
+      "macro_f1": 0.714,
+      "accuracy_by_language": {
+        "en": 0.785,
+        "si": 0.659,
+        "ta": 0.78
+      }
+    },
+    "tfidf_baseline": {
+      "accuracy": 0.585,
+      "macro_f1": 0.524,
+      "accuracy_by_language": {
+        "en": 0.633,
+        "si": 0.473,
+        "ta": 0.44
+      }
+    },
+    "per_class": {
+      "culture": {
+        "f1": 0.766,
+        "support": 66
+      },
+      "economy": {
+        "f1": 0.837,
+        "support": 158
+      },
+      "education": {
+        "f1": 0.773,
+        "support": 21
+      },
+      "energy": {
+        "f1": 0.727,
+        "support": 20
+      },
+      "food": {
+        "f1": 0.579,
+        "support": 19
+      },
+      "health": {
+        "f1": 0.732,
+        "support": 21
+      },
+      "labour": {
+        "f1": 0.5,
+        "support": 11
+      },
+      "politics": {
+        "f1": 0.692,
+        "support": 67
+      },
+      "safety": {
+        "f1": 0.818,
+        "support": 89
+      },
+      "tourism": {
+        "f1": 0.632,
+        "support": 19
+      },
+      "transport": {
+        "f1": 0.744,
+        "support": 36
+      },
+      "weather": {
+        "f1": 0.771,
+        "support": 35
+      },
+      "world": {
+        "f1": 0.719,
+        "support": 59
+      }
+    }
+  },
+  "outlook": {
+    "model": {
+      "accuracy": 0.808,
+      "macro_f1": 0.742,
+      "accuracy_by_language": {
+        "en": 0.796,
+        "si": 0.868,
+        "ta": 0.76
+      }
+    },
+    "tfidf_baseline": {
+      "accuracy": 0.778,
+      "macro_f1": 0.655,
+      "accuracy_by_language": {
+        "en": 0.756,
+        "si": 0.853,
+        "ta": 0.78
+      }
+    },
+    "per_class": {
+      "neutral": {
+        "f1": 0.875,
+        "support": 421
+      },
+      "opportunity": {
+        "f1": 0.684,
+        "support": 110
+      },
+      "risk": {
+        "f1": 0.667,
+        "support": 90
+      }
+    }
+  },
+  "stories": {
+    "same_language": {
+      "pairs": 114,
+      "threshold": 0.54,
+      "precision": 0.87,
+      "recall": 0.69
+    },
+    "cross_language": {
+      "pairs": 81,
+      "threshold": 0.46,
+      "precision": 0.953,
+      "recall": 0.953
+    }
+  }
+}
