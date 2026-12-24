@@ -1,0 +1,16 @@
+# News feeds. Each is an RSS feed the publisher offers openly; no page is scraped.
+# paged: true means the feed serves older items with ?paged=N, used once for backfill.
+- {key: adaderana, name: Ada Derana, url: "https://www.adaderana.lk/rss.php"}
+- {key: newswire, name: Newswire, url: "https://www.newswire.lk/feed/", paged: true}
+- {key: economynext, name: EconomyNext, url: "https://economynext.com/feed/", paged: true}
+- {key: onlanka, name: ONLANKA, url: "https://www.onlanka.com/feed/", paged: true}
+- {key: island, name: The Island, url: "https://island.lk/feed/", paged: true}
+- {key: lankanewsweb, name: Lanka News Web, url: "https://www.lankanewsweb.net/feed/", paged: true}
+- {key: lbo, name: Lanka Business Online, url: "https://www.lankabusinessonline.com/feed/", paged: true}
+- {key: sundayobserver, name: Sunday Observer, url: "https://www.sundayobserver.lk/feed/"}
+- {key: bbcsinhala, name: BBC Sinhala, url: "https://feeds.bbci.co.uk/sinhala/rss.xml"}
+- {key: divaina, name: Divaina, url: "https://divaina.lk/feed/", paged: true}
+- {key: dinamina, name: Dinamina, url: "https://www.dinamina.lk/feed/"}
+- {key: silumina, name: Silumina, url: "https://www.silumina.lk/feed/"}
+- {key: ibctamil, name: IBC Tamil, url: "https://www.ibctamil.com/rss"}
+- {key: thinakaran, name: Thinakaran, url: "https://www.thinakaran.lk/feed/"}
