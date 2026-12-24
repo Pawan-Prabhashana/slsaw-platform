@@ -1,0 +1,119 @@
+# Full stack: docker compose up --build, then open http://localhost:8000
+#
+#   feeds -> ingest -> Kafka -> process -> Elasticsearch <- api -> browser
+#                               analyse ---^
+
+name: slsaw
+
+x-app: &app
+  image: slsaw:latest
+  build: .
+  restart: unless-stopped
+  environment: &app-env
+    SLSAW_STORE: elastic
+    SLSAW_BUS: kafka
+    SLSAW_ELASTIC_URL: http://elasticsearch:9200
+    SLSAW_KAFKA_BROKERS: kafka:9092
+    SLSAW_LLM_BASE_URL: ${SLSAW_LLM_BASE_URL:-}
+    SLSAW_LLM_MODEL: ${SLSAW_LLM_MODEL:-qwen2.5:3b}
+    SLSAW_LLM_API_KEY: ${SLSAW_LLM_API_KEY:-}
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  depends_on: &app-needs
+    elasticsearch: { condition: service_healthy }
+    kafka: { condition: service_healthy }
+
+x-worker-health: &worker-health
+  test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:9100/metrics', timeout=4)"]
+  interval: 15s
+  timeout: 5s
+  start_period: 60s
+  retries: 4
+
+services:
+  api:
+    <<: *app
+    command: ["slsaw", "api", "--host", "0.0.0.0"]
+    ports: ["${SLSAW_PORT:-8000}:8000"]
+
+  ingest:
+    <<: *app
+    command: ["slsaw", "ingest"]
+    healthcheck: *worker-health
+
+  process:
+    <<: *app
+    command: ["slsaw", "process"]
+    healthcheck: *worker-health
+
+  analyse:
+    <<: *app
+    command: ["slsaw", "analyse"]
+    healthcheck: *worker-health
+
+  kafka:
+    image: apache/kafka:3.9.1
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093,HOST://:29092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+    ports: ["127.0.0.1:29092:29092"]
+    volumes: ["kafka:/var/lib/kafka/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      start_period: 20s
+      retries: 12
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.3
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false" # reachable only from this machine and this network
+      xpack.ml.enabled: "false"
+      cluster.routing.allocation.disk.threshold_enabled: "false"
+      ES_JAVA_OPTS: -Xms768m -Xmx768m
+    ports: ["127.0.0.1:9200:9200"]
+    volumes: ["elasticsearch:/usr/share/elasticsearch/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s'"]
+      interval: 10s
+      timeout: 10s
+      start_period: 30s
+      retries: 12
+
+  # docker compose --profile monitoring up
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [monitoring]
+    restart: unless-stopped
+    ports: ["127.0.0.1:9090:9090"]
+    volumes: ["./deploy/prometheus:/etc/prometheus:ro"]
+
+  # docker compose --profile llm up, with SLSAW_LLM_BASE_URL=http://ollama:11434/v1 in .env
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [llm]
+    restart: unless-stopped
+    volumes: ["ollama:/root/.ollama"]
+
+volumes:
+  kafka:
+  elasticsearch:
+  ollama:
